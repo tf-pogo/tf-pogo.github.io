@@ -13,9 +13,17 @@
 <!--/build:sprite-->
     <main class="glass-container {{CLASS}}">
 
-        <a href="/" class="back-btn">
-            <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-left-line"></use></svg> 返回首页
-        </a>
+        <div class="subpage-bar">
+            <a href="/" class="back-btn">
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-left-line"></use></svg> 返回首页
+            </a>
+            <button class="theme-chip-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换深色模式" title="切换深色模式">
+                <svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon-line"></use></svg>
+                <svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun-line"></use></svg>
+                <span class="label-dark">深色</span>
+                <span class="label-light">浅色</span>
+            </button>
+        </div>
 
         <h1 class="site-title" style="font-size: 1.8rem; margin: 0 0 5px;">{{H1}}</h1>
         <p style="color: var(--text-secondary); margin-bottom: 30px;">{{SUB}}</p>
@@ -23,5 +31,6 @@
 {{BODY}}
 
     </main>
+    <script src="/scripts/theme.js" defer></script>
 </body>
 </html>

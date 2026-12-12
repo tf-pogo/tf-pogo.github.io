@@ -54,10 +54,21 @@
   <symbol id="i-user-line" viewBox="0 0 24 24"><path d="M4 22C4 17.5817 7.58172 14 12 14C16.4183 14 20 17.5817 20 22H18C18 18.6863 15.3137 16 12 16C8.68629 16 6 18.6863 6 22H4ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11Z"/></symbol>
   <symbol id="i-archive-line" viewBox="0 0 24 24"><path d="M3 10H2V4.00293C2 3.44903 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.43788 22 4.00293V10H21V20.0015C21 20.553 20.5551 21 20.0066 21H3.9934C3.44476 21 3 20.5525 3 20.0015V10ZM19 10H5V19H19V10ZM4 5V8H20V5H4ZM9 12H15V14H9V12Z"/></symbol>
   <symbol id="i-rocket-2-fill" viewBox="0 0 24 24"><path d="M8.49816 20.0048H15.5018C14.8432 21.5842 13.5794 22.848 12 23.5066C10.4206 22.848 9.15679 21.5842 8.49816 20.0048ZM18 14.8095L20 17.0778V19.0048H4V17.0778L6 14.8095V9.00481C6 5.52156 8.50442 2.55825 12 1.46002C15.4956 2.55825 18 5.52156 18 9.00481V14.8095ZM12 11.0048C13.1046 11.0048 14 10.1094 14 9.00481C14 7.90024 13.1046 7.00481 12 7.00481C10.8954 7.00481 10 7.90024 10 9.00481C10 10.1094 10.8954 11.0048 12 11.0048Z"/></symbol>
+  <symbol id="i-rss-line" viewBox="0 0 24 24"><path d="M3 3C12.9411 3 21 11.0589 21 21H18C18 12.7157 11.2843 6 3 6V3ZM3 10C9.07513 10 14 14.9249 14 21H11C11 16.5817 7.41828 13 3 13V10ZM3 17C5.20914 17 7 18.7909 7 21H3V17Z"/></symbol>
+  <symbol id="i-sun-line" viewBox="0 0 24 24"><path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z"/></symbol>
+  <symbol id="i-moon-line" viewBox="0 0 24 24"><path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7ZM4 12C4 16.4183 7.58172 20 12 20C15.0583 20 17.7158 18.2839 19.062 15.7621C18.3945 15.9187 17.7035 16 17 16C12.0294 16 8 11.9706 8 7C8 6.29648 8.08133 5.60547 8.2379 4.938C5.71611 6.28423 4 8.9417 4 12Z"/></symbol>
 </svg>
 <!--/build:sprite-->
 <div class="glass-container article-container">
-        <a href="/" class="back-btn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-left-line"></use></svg> 返回首页</a>
+        <div class="subpage-bar">
+            <a href="/" class="back-btn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-left-line"></use></svg> 返回首页</a>
+            <button class="theme-chip-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换深色模式" title="切换深色模式">
+                <svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon-line"></use></svg>
+                <svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun-line"></use></svg>
+                <span class="label-dark">深色</span>
+                <span class="label-light">浅色</span>
+            </button>
+        </div>
         <h1 class="site-title" style="font-size: 1.8rem; margin: 0;">德阳三诊成绩复盘</h1>
         <div class="post-info"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mouse-line"></use></svg> 点击学科查看与绵阳二诊的对比</span></div>
 
@@ -88,5 +99,6 @@
     </div>
 
     <script src="/scripts/db.js" defer></script>
+    <script src="/scripts/theme.js" defer></script>
 </body>
 </html>

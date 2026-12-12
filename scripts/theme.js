@@ -20,7 +20,9 @@
         sync();
     }
 
-    function toggle() {
+    var transitionSeq = 0;
+
+    function toggle(e) {
         var dark = !root.classList.contains('dark');
 
         // 不支持 View Transitions 或用户要求减少动效时，直接切换
@@ -29,18 +31,27 @@
             return;
         }
 
+        // 优先从实际点击坐标向外铺开；键盘触发（clientX/Y 为 0）时回退到头像中心
+        var hasPointer = e && typeof e.clientX === 'number' && (e.clientX !== 0 || e.clientY !== 0);
         var rect = btn.getBoundingClientRect();
-        var x = rect.left + rect.width / 2;
-        var y = rect.top + rect.height / 2;
+        var x = hasPointer ? e.clientX : rect.left + rect.width / 2;
+        var y = hasPointer ? e.clientY : rect.top + rect.height / 2;
         var endRadius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+        var seq = ++transitionSeq;
+        root.classList.add('theme-transitioning');
 
         var transition = document.startViewTransition(function () { apply(dark); });
         transition.ready.then(function () {
             root.animate(
                 { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + endRadius + 'px at ' + x + 'px ' + y + 'px)'] },
-                { duration: 600, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+                { duration: 500, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
             );
         }).catch(function () {});
+
+        transition.finished.finally(function () {
+            if (seq === transitionSeq) root.classList.remove('theme-transitioning');
+        });
     }
 
     sync();

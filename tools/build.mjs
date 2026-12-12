@@ -144,9 +144,19 @@ function genArchives (posts) {
 function genTags (posts) {
   const map = new Map()
   posts.forEach((p) => p.tags.forEach((t) => { if (!map.has(t)) map.set(t, []); map.get(t).push(p) }))
-  const blocks = Array.from(map.entries()).sort((a, b) => b[1].length - a[1].length).map((kv) => {
+  const sorted = Array.from(map.entries()).sort((a, b) => b[1].length - a[1].length)
+  const cloud = sorted.length
+    ? '        <nav class="tag-cloud" aria-label="标签目录">\n' +
+      sorted.map((kv, idx) =>
+        '            <a class="tag-pill" href="#tag-' + idx + '">' +
+        '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-price-tag-3-line"></use></svg> ' +
+        esc(kv[0]) + ' <span class="count">' + kv[1].length + '</span></a>'
+      ).join('\n') +
+      '\n        </nav>\n\n'
+    : ''
+  const blocks = sorted.map((kv, idx) => {
     const tag = kv[0]; const list = kv[1]
-    return '        <section class="tag-section">\n' +
+    return '        <section class="tag-section" id="tag-' + idx + '">\n' +
       '            <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-price-tag-3-line"></use></svg> ' +
       esc(tag) + ' <span class="count">' + list.length + '</span></h3>\n' +
       '            <div class="post-container">\n' + list.map(card).join('\n') + '\n            </div>\n' +
@@ -155,7 +165,7 @@ function genTags (posts) {
   return render(tpl('layout.html'), {
     TITLE: '标签', DESC: 'Pogo 的标签云 — 按标签浏览文章',
     CLASS: 'tags-container', H1: '标签', SUB: '按标签浏览感兴趣的内容 🏷️',
-    SPRITE: sprite, BODY: blocks || '        <p>还没有标签。</p>',
+    SPRITE: sprite, BODY: (cloud + blocks) || '        <p>还没有标签。</p>',
   })
 }
 

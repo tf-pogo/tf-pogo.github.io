@@ -1,6 +1,6 @@
 /* =========================================
-   全站成绩数据库 + 学科轨迹弹窗
-   注意：主题由 <head> 里的内联脚本负责，这里不再处理深色模式。
+   全站成绩数据库 + 学科轨迹弹窗（含迷你 SVG 折线图）
+   注意：主题由 <head> 里的内联脚本与 scripts/theme.js 负责。
    ========================================= */
 const scoreDB = {
     '语文': { '绵阳二诊': 91, '成都三诊': 80, '德阳三诊': 82, '五月模考': 86, '高考': 96 },
@@ -13,6 +13,56 @@ const scoreDB = {
 
 var lastFocused = null;
 
+function buildSparkline (data) {
+    var names = Object.keys(data);
+    if (names.length < 2) return '';
+    var vals = names.map(function (k) { return data[k]; });
+    var min = Math.min.apply(null, vals);
+    var max = Math.max.apply(null, vals);
+    var span = Math.max(max - min, 1);
+
+    var w = 320;
+    var h = 92;
+    var padX = 26;
+    var padTop = 22;
+    var padBottom = 24;
+    var plotH = h - padTop - padBottom;
+
+    var pts = names.map(function (name, i) {
+        var x = padX + (i / (names.length - 1)) * (w - padX * 2);
+        var y = padTop + plotH - ((data[name] - min) / span) * plotH;
+        return {
+            x: Math.round(x * 10) / 10,
+            y: Math.round(y * 10) / 10,
+            score: data[name],
+            shortLabel: name.length > 2 ? name.slice(0, 2) : name
+        };
+    });
+
+    var poly = pts.map(function (p) { return p.x + ',' + p.y; }).join(' ');
+    var baseY = padTop + plotH;
+    var area = pts[0].x + ',' + baseY + ' ' + poly + ' ' + pts[pts.length - 1].x + ',' + baseY;
+
+    var dots = pts.map(function (p, i) {
+        var isLast = i === pts.length - 1;
+        var fill = isLast ? 'var(--trend-up)' : 'var(--color-primary)';
+        return '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (isLast ? 4.2 : 3.2) + '" fill="' + fill + '" stroke="var(--glass-bg-elevated)" stroke-width="1.5"/>' +
+            '<text x="' + p.x + '" y="' + (p.y - 8) + '" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-primary)">' + p.score + '</text>' +
+            '<text x="' + p.x + '" y="' + (h - 4) + '" text-anchor="middle" font-size="12" fill="var(--text-tertiary)">' + p.shortLabel + '</text>';
+    }).join('');
+
+    return '<div class="score-sparkline-box">' +
+        '<svg class="score-sparkline" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="历次成绩变化折线图">' +
+        '<defs><linearGradient id="scoreAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="var(--color-primary)" stop-opacity="0.26"/>' +
+        '<stop offset="100%" stop-color="var(--color-primary)" stop-opacity="0.02"/>' +
+        '</linearGradient></defs>' +
+        '<polygon points="' + area + '" fill="url(#scoreAreaGrad)"/>' +
+        '<polyline points="' + poly + '" fill="none" stroke="var(--color-primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        dots +
+        '</svg></div>';
+}
+
 function openModal (subject) {
     var data = scoreDB[subject];
     if (!data) return;
@@ -21,31 +71,31 @@ function openModal (subject) {
 
     document.getElementById('modalTitle').textContent = subject + ' · 历次成绩全记录';
 
-    var htmlStr = '';
+    var htmlStr = buildSparkline(data);
     var prevScore = null;
 
     Object.keys(data).forEach(function (examName) {
         var score = data[examName];
         var trend = '';
         if (prevScore !== null) {
-            var diff = score - prevScore;
+            var diff = Math.round((score - prevScore) * 10) / 10;
             if (diff > 0) {
-                trend = '<span class="trend-up" style="margin-left:10px;">(↑ 进步 ' + diff + ' 分 🔥)</span>';
+                trend = '<span class="trend-up">↑ +' + diff + ' 分 🔥</span>';
             } else if (diff < 0) {
-                trend = '<span class="trend-down" style="margin-left:10px;">(↓ 退步 ' + Math.abs(diff) + ' 分 ⚠️)</span>';
+                trend = '<span class="trend-down">↓ ' + diff + ' 分 ⚠️</span>';
             } else {
-                trend = '<span style="color: var(--text-tertiary); margin-left:10px;">(持平 🛡️)</span>';
+                trend = '<span class="trend-flat">持平 🛡️</span>';
             }
         }
-        htmlStr += '<div style="padding: 12px 0; border-bottom: 1px dashed rgba(150,150,150,0.3); display: flex; justify-content: space-between; align-items: center;">' +
+        htmlStr += '<div class="score-row">' +
             '<span style="color: var(--text-secondary);">' + examName + '</span>' +
-            '<div><strong style="font-size: 1.2em; color: var(--color-primary);">' + score + ' 分</strong>' + trend + '</div>' +
+            '<div><strong style="font-size: 1.12em; color: var(--color-primary);">' + score + ' 分</strong>' + trend + '</div>' +
             '</div>';
         prevScore = score;
     });
 
     if (Object.keys(data).length >= 5) {
-        htmlStr += '<div style="text-align: center; margin-top: 15px; color: var(--color-primary); font-weight: 600;">高中三年，到此杀青。🎬</div>';
+        htmlStr += '<div style="text-align: center; margin-top: 14px; color: var(--color-primary); font-weight: 600;">高中三年，到此杀青。🎬</div>';
     }
 
     document.getElementById('modalData').innerHTML = htmlStr;

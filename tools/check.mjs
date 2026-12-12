@@ -23,6 +23,10 @@ function walk (dir, out = []) {
 const files = walk(ROOT)
 const htmlFiles = files.filter((f) => f.endsWith('.html'))
 const exists = new Set(files.map((f) => '/' + path.relative(ROOT, f).split(path.sep).join('/')))
+const spritePath = path.join(ROOT, 'assets', 'sprite.svg')
+const spriteSymbols = fs.existsSync(spritePath)
+  ? new Set([...fs.readFileSync(spritePath, 'utf8').matchAll(/<symbol\s+id="([^"]+)"/g)].map((m) => m[1]))
+  : new Set()
 
 const problems = []
 const add = (file, msg) => problems.push(path.relative(ROOT, file) + ': ' + msg)
@@ -92,6 +96,12 @@ for (const file of htmlFiles) {
   for (const s of srcs) {
     const f = toFile(s)
     if (f && !exists.has(f)) add(file, '缺资源: ' + s)
+  }
+
+  // 7.5 内联 SVG 图标引用必须真实存在于 assets/sprite.svg
+  const iconUses = [...html.matchAll(/<use\s+href="#(i-[^"]+)"/g)].map((m) => m[1])
+  for (const id of iconUses) {
+    if (!spriteSymbols.has(id)) add(file, '缺失 SVG 图标符号: #' + id)
   }
 
   // 7. 结构
