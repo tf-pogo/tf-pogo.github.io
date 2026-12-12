@@ -10,6 +10,8 @@
  *   <meta name="pogo:kind" content="post">
  *   <meta name="pogo:date" content="2026-06-08">
  *   <meta name="pogo:tags" content="成绩复盘,高考冲刺">
+ *   （可选）隐藏文章不出现在首页/归档/标签/RSS/Sitemap：
+ *   <meta name="pogo:hidden" content="true">
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -51,6 +53,7 @@ function collect () {
       const file = path.join(dir, name, 'index.html')
       const html = read(file)
       if (/name="pogo:kind"\s+content="page"/.test(html)) return null
+      if (/name="pogo:hidden"\s+content="true"/.test(html)) return null
       const titleRaw = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || name
       const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || titleRaw
       const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || ''

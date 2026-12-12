@@ -3,7 +3,7 @@
   <id>https://pogo.gay/</id>
   <title>Pogo个人主页</title>
   <subtitle>破狗 Pogo 的个人主页 —— 高考复盘、折腾记录与日常。</subtitle>
-  <updated>2026-06-08T00:00:00+08:00</updated>
+  <updated>2026-05-16T00:00:00+08:00</updated>
   <generator uri="https://pogo.gay/">pogo-build</generator>
   <link rel="alternate" type="text/html" href="https://pogo.gay/"/>
   <link rel="self" type="application/atom+xml" href="https://pogo.gay/atom.xml"/>
@@ -11,18 +11,6 @@
   <logo>https://pogo.gay/images/icon-512.webp</logo>
   <icon>https://pogo.gay/favicon.ico</icon>
   <rights>© 2026 Pogo</rights>
-  <entry>
-    <title type="html"><![CDATA[高考成绩：终局之战 🎓]]></title>
-    <id>https://pogo.gay/post/gao-kao/</id>
-    <link rel="alternate" type="text/html" href="https://pogo.gay/post/gao-kao/"/>
-    <updated>2026-06-08T00:00:00+08:00</updated>
-    <published>2026-06-08T00:00:00+08:00</published>
-    <author><name>Pogo</name><uri>https://pogo.gay/</uri></author>
-    <category term="成绩复盘"/>
-    <category term="高考"/>
-    <category term="数据分析"/>
-    <summary type="html"><![CDATA[高考成绩：总分510，省排121897。英语119扛大旗，化学76惊天翻盘！]]></summary>
-  </entry>
   <entry>
     <title type="html"><![CDATA[五月模考：物理的高光时刻]]></title>
     <id>https://pogo.gay/post/wu-yue-mo-kao/</id>

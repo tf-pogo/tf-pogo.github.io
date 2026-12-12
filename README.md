@@ -76,6 +76,7 @@ python -m http.server 8000
 ```
 
 > 若页面属于独立非博文页面（如「关于」），设置 `<meta name="pogo:kind" content="page">` 即可排除在首页文章流、归档与 RSS 之外。
+> 若需临时隐藏某篇文章（保留源文件但不展示在首页、归档、标签、RSS 与 Sitemap 中），添加 `<meta name="pogo:hidden" content="true">` 及 `<meta name="robots" content="noindex, nofollow">` 后重新构建即可。
 > 如需更新学科历史成绩曲线，请同步修改 `scripts/db.js` 中的 `scoreDB`。
 
 ### 2. 运行构建
